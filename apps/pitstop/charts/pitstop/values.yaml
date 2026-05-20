@@ -5,7 +5,7 @@ defaultPodOptions:
 controllers:
   main:
     enabled: false
-  pitstop-api:
+  data-api:
     enabled: true
     type: deployment
     replicas: 1
@@ -13,7 +13,7 @@ controllers:
     containers:
       main:
         image:
-          repository: ghcr.io/spyder007/pitstop-api
+          repository: ghcr.io/spydersoft-consulting/pitstop-data-api
           pullPolicy: IfNotPresent
           tag: latest
         probes:
@@ -65,10 +65,10 @@ controllers:
 service:
   main:
     enabled: false
-  pitstop-api:
+  data-api:
     enabled: true
-    controller: pitstop-api
-    nameOverride: pitstop-api
+    controller: data-api
+    nameOverride: data-api
     primary: true
     type: ClusterIP
     ports:
@@ -128,7 +128,7 @@ persistence:
 route:
   main:
     enabled: false
-  pitstop-api:
+  data-api:
     enabled: true
     kind: HTTPRoute
     parentRefs:
@@ -144,7 +144,7 @@ route:
               type: PathPrefix
               value: /
         backendRefs:
-          - identifier: pitstop-api
+          - identifier: data-api
             port: 80
 
 env_name: dev

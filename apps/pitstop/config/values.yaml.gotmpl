@@ -6,9 +6,9 @@ configMaps:
       Telemetry__Log__Otlp__Endpoint: "{{ .Values.alloy_otlp_endpoint }}"
       Telemetry__Metrics__Otlp__Endpoint: "{{ .Values.alloy_otlp_endpoint }}"
       Auth__Authority: "https://auth.{{ .Values.environment_hostname }}"
-      Auth__Audience: "pitstop-api"
+      Auth__Audience: "data-api"
       Logging__LogLevel__Default: "Warning"
-  pitstop-api:
+  data-api:
     enabled: true
     data:
       {{ if ne .Environment.Name "production" }}
@@ -22,21 +22,21 @@ configMaps:
       {{ end }}
 
 controllers:
-  pitstop-api:
+  data-api:
     containers:
       main:
         image:
-          tag: {{ .Values.imageTags.pitstop_api }}
+          tag: {{ .Values.imageTags.data_api }}
         envFrom:
           - secretRef:
-              name: pitstop-api-secrets
+              name: data-api-secrets
           - configMapRef:
               identifier: common
           - configMapRef:
-              identifier: pitstop-api
+              identifier: data-api
 
 route:
-  pitstop-api:
+  data-api:
     hostnames:
       - pitstop.{{ .Values.environment_hostname }}
 
