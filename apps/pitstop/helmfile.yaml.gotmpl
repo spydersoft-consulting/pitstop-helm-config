@@ -1,5 +1,5 @@
 releases:
-  - name: pitstop
+  - name: data-api
     chart: ./charts/{{`{{ .Release.Name }}`}}
     namespace: pitstop-{{`{{ .Environment.Name }}`}}
     missingFileHandler: Warn
