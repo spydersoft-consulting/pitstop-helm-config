@@ -1,0 +1,43 @@
+configMaps:
+  common:
+    enabled: true
+    data:
+      Telemetry__Trace__Otlp__Endpoint: "{{ .Values.alloy_otlp_endpoint }}"
+      Telemetry__Log__Otlp__Endpoint: "{{ .Values.alloy_otlp_endpoint }}"
+      Telemetry__Metrics__Otlp__Endpoint: "{{ .Values.alloy_otlp_endpoint }}"
+      Auth__Authority: "https://auth.{{ .Values.environment_hostname }}"
+      Auth__Audience: "pitstop-api"
+      Logging__LogLevel__Default: "Warning"
+  pitstop-api:
+    enabled: true
+    data:
+      {{ if ne .Environment.Name "production" }}
+      Telemetry__ActivitySourceName: "PitStop.{{ title .Values.env_name }}.Activity"
+      Telemetry__MeterName: "PitStop.{{ title .Values.env_name }}.Meter"
+      Telemetry__ServiceName: "PitStop.{{ title .Values.env_name }}"
+      {{ else }}
+      Telemetry__ActivitySourceName: "PitStop.Activity"
+      Telemetry__MeterName: "PitStop.Meter"
+      Telemetry__ServiceName: "PitStop"
+      {{ end }}
+
+controllers:
+  pitstop-api:
+    containers:
+      main:
+        image:
+          tag: {{ .Values.imageTags.pitstop_api }}
+        envFrom:
+          - secretRef:
+              name: pitstop-api-secrets
+          - configMapRef:
+              identifier: common
+          - configMapRef:
+              identifier: pitstop-api
+
+route:
+  pitstop-api:
+    hostnames:
+      - pitstop.{{ .Values.environment_hostname }}
+
+env_name: {{ .Values.env_name }}

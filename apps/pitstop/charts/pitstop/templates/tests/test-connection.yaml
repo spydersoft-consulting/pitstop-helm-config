@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "pitstop.fullname" . }}-test-connection"
+  labels:
+    {{- include "pitstop.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": test
+spec:
+  containers:
+    - name: wget
+      image: busybox
+      command: ['wget']
+      args: ['{{ include "pitstop.fullname" . }}-pitstop-api:80/livez']
+  restartPolicy: Never
