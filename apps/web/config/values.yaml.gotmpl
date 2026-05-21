@@ -5,8 +5,6 @@ configMaps:
       Telemetry__Trace__Otlp__Endpoint: "{{ .Values.alloy_otlp_endpoint }}"
       Telemetry__Log__Otlp__Endpoint: "{{ .Values.alloy_otlp_endpoint }}"
       Telemetry__Metrics__Otlp__Endpoint: "{{ .Values.alloy_otlp_endpoint }}"
-      Auth__Authority: "https://auth.{{ .Values.environment_hostname }}"
-      Auth__Audience: "data-api"
       Logging__LogLevel__Default: "Warning"
   web:
     enabled: true
