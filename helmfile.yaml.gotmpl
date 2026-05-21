@@ -10,3 +10,7 @@ helmfiles:
     values:
     - environments/{{ .Environment.Name }}/values.yaml
     - environments/{{ .Environment.Name }}/images.yaml
+  - path: apps/web/helmfile.yaml.gotmpl
+    values:
+    - environments/{{ .Environment.Name }}/values.yaml
+    - environments/{{ .Environment.Name }}/images.yaml
