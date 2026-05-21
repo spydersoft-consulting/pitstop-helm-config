@@ -1,14 +1,14 @@
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
-  name: data-api-es
+  name: web-es
 spec:
   refreshInterval: 1h0m0s
   secretStoreRef:
     name: vault-backend
     kind: ClusterSecretStore
   target:
-    name: data-api-secrets
+    name: web-secrets
     template:
       type: kubernetes.io/secret
       engineVersion: v2

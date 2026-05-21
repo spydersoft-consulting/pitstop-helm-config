@@ -8,7 +8,7 @@ configMaps:
       Auth__Authority: "https://auth.{{ .Values.environment_hostname }}"
       Auth__Audience: "data-api"
       Logging__LogLevel__Default: "Warning"
-  data-api:
+  web:
     enabled: true
     data:
       {{ if ne .Environment.Name "production" }}
@@ -22,21 +22,21 @@ configMaps:
       {{ end }}
 
 controllers:
-  data-api:
+  web:
     containers:
       main:
         image:
-          tag: {{ .Values.imageTags.data_api }}
+          tag: {{ .Values.imageTags.pitstop_web }}
         envFrom:
           - secretRef:
-              name: data-api-secrets
+              name: web-secrets
           - configMapRef:
               identifier: common
           - configMapRef:
-              identifier: data-api
+              identifier: web
 
 route:
-  data-api:
+  web:
     hostnames:
       - pitstop.{{ .Values.environment_hostname }}
 
