@@ -10,13 +10,13 @@ configMaps:
     enabled: true
     data:
       {{ if ne .Environment.Name "production" }}
-      Telemetry__ActivitySourceName: "PitStop.{{ title .Values.env_name }}.Activity"
-      Telemetry__MeterName: "PitStop.{{ title .Values.env_name }}.Meter"
-      Telemetry__ServiceName: "PitStop.{{ title .Values.env_name }}"
+      Telemetry__ActivitySourceName: "PitStop.Web.{{ title .Values.env_name }}.Activity"
+      Telemetry__MeterName: "PitStop.Web.{{ title .Values.env_name }}.Meter"
+      Telemetry__ServiceName: "PitStop.Web.{{ title .Values.env_name }}"
       {{ else }}
-      Telemetry__ActivitySourceName: "PitStop.Activity"
-      Telemetry__MeterName: "PitStop.Meter"
-      Telemetry__ServiceName: "PitStop"
+      Telemetry__ActivitySourceName: "PitStop.Web.Activity"
+      Telemetry__MeterName: "PitStop.Web.Meter"
+      Telemetry__ServiceName: "PitStop.Web"
       {{ end }}
 
 controllers:
