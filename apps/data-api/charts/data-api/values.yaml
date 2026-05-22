@@ -64,6 +64,7 @@ controllers:
             value: postgres-service
           - name: POSTGRES_DB
             value: pitstop
+        
 
 service:
   main:
