@@ -11,5 +11,5 @@ spec:
     - name: wget
       image: busybox
       command: ['wget']
-      args: ['{{ include "pitstop.fullname" . }}-pitstop-api:80/livez']
+      args: ['{{ include "pitstop.fullname" . }}-data-api:80/livez']
   restartPolicy: Never

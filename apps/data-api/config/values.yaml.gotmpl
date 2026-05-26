@@ -6,37 +6,37 @@ configMaps:
       Telemetry__Log__Otlp__Endpoint: "{{ .Values.alloy_otlp_endpoint }}"
       Telemetry__Metrics__Otlp__Endpoint: "{{ .Values.alloy_otlp_endpoint }}"
       Auth__Authority: "https://auth.{{ .Values.environment_hostname }}"
-      Auth__Audience: "pitstop-api"
+      Auth__Audience: "pitstop-data-api"
       Logging__LogLevel__Default: "Warning"
-  pitstop-api:
+  data-api:
     enabled: true
     data:
       {{ if ne .Environment.Name "production" }}
-      Telemetry__ActivitySourceName: "PitStop.{{ title .Values.env_name }}.Activity"
-      Telemetry__MeterName: "PitStop.{{ title .Values.env_name }}.Meter"
-      Telemetry__ServiceName: "PitStop.{{ title .Values.env_name }}"
+      Telemetry__ActivitySourceName: "PitStop.Data.{{ title .Values.env_name }}.Activity"
+      Telemetry__MeterName: "PitStop.Data.{{ title .Values.env_name }}.Meter"
+      Telemetry__ServiceName: "PitStop.Data.{{ title .Values.env_name }}"
       {{ else }}
-      Telemetry__ActivitySourceName: "PitStop.Activity"
-      Telemetry__MeterName: "PitStop.Meter"
-      Telemetry__ServiceName: "PitStop"
+      Telemetry__ActivitySourceName: "PitStop.Data.Activity"
+      Telemetry__MeterName: "PitStop.Data.Meter"
+      Telemetry__ServiceName: "PitStop.Data"
       {{ end }}
 
 controllers:
-  pitstop-api:
+  data-api:
     containers:
       main:
         image:
-          tag: {{ .Values.imageTags.pitstop_api }}
+          tag: {{ .Values.imageTags.data_api }}
         envFrom:
           - secretRef:
-              name: pitstop-api-secrets
+              name: data-api-secrets
           - configMapRef:
               identifier: common
           - configMapRef:
-              identifier: pitstop-api
+              identifier: data-api
 
 route:
-  pitstop-api:
+  data-api:
     hostnames:
       - pitstop.{{ .Values.environment_hostname }}
 

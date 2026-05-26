@@ -5,15 +5,15 @@ defaultPodOptions:
 controllers:
   main:
     enabled: false
-  pitstop-api:
+  data-api:
     enabled: true
     type: deployment
     replicas: 1
-    revisionHistoryLimit: 3
+    revisionHistoryLimit: 1
     containers:
       main:
         image:
-          repository: ghcr.io/spyder007/pitstop-api
+          repository: ghcr.io/spydersoft-consulting/pitstop-data-api
           pullPolicy: IfNotPresent
           tag: latest
         probes:
@@ -43,8 +43,11 @@ controllers:
     enabled: true
     type: deployment
     replicas: 1
-    revisionHistoryLimit: 3
+    revisionHistoryLimit: 1
     strategy: Recreate
+    pod:
+      annotations:
+        linkerd.io/inject: disabled
     containers:
       main:
         image:
@@ -61,14 +64,15 @@ controllers:
             value: postgres-service
           - name: POSTGRES_DB
             value: pitstop
+        
 
 service:
   main:
     enabled: false
-  pitstop-api:
+  data-api:
     enabled: true
-    controller: pitstop-api
-    nameOverride: pitstop-api
+    controller: data-api
+    nameOverride: data-api
     primary: true
     type: ClusterIP
     ports:
@@ -128,8 +132,8 @@ persistence:
 route:
   main:
     enabled: false
-  pitstop-api:
-    enabled: true
+  data-api:
+    enabled: false
     kind: HTTPRoute
     parentRefs:
       - name: main
@@ -137,14 +141,14 @@ route:
         group: gateway.networking.k8s.io
         kind: Gateway
     hostnames:
-      - pitstop.mattgerega.net
+      - pitstop-api.mattgerega.net
     rules:
       - matches:
           - path:
               type: PathPrefix
               value: /
         backendRefs:
-          - identifier: pitstop-api
+          - identifier: data-api
             port: 80
 
 env_name: dev
