@@ -1,4 +1,6 @@
 imageTags:
+  ? ''
+  : ''
+  chart_version: 0.0.0
   data_api: 1.1.0
   pitstop_web: 1.1.0
-  chart_version: 0.0.0
