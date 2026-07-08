@@ -13,9 +13,12 @@ resources:
       endpoint: spydersoft-gh
       name: spydersoft-consulting/azure-devops-templates
 
-# A commit that only touches environments/test/** never reaches this
-# pipeline at all -- it structurally cannot trigger a stage/production
-# promotion. See pipeline-test.yml for the test-only counterpart.
+# Every build (beta or release) writes only to environments/test/images.yaml
+# -- see scripts/process-cicd.ps1. The stage/production promotions this
+# pipeline performs push their own commits (with [skip ci], same
+# convention the old production-promotion step already used) rather than
+# relying on a separate trigger, so this is the only path this pipeline
+# needs to watch.
 trigger:
   batch: true
   branches:
@@ -23,7 +26,7 @@ trigger:
     - main
   paths:
     include:
-    - environments/stage/*
+    - environments/test/*
     exclude:
     - README.md
     - scripts/*
@@ -31,4 +34,4 @@ trigger:
 pr: none
 
 extends:
-  template: release.yml
+  template: deploy.yml
