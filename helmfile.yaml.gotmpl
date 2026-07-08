@@ -14,3 +14,7 @@ helmfiles:
     values:
     - environments/{{ .Environment.Name }}/values.yaml
     - environments/{{ .Environment.Name }}/images.yaml
+  - path: apps/pitstop-app/helmfile.yaml.gotmpl
+    values:
+    - environments/{{ .Environment.Name }}/values.yaml
+    - environments/{{ .Environment.Name }}/images.yaml

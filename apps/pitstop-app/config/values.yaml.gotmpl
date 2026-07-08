@@ -1,0 +1,70 @@
+configMaps:
+  common:
+    enabled: true
+    data:
+      Telemetry__Trace__Otlp__Endpoint: "{{ .Values.alloy_otlp_endpoint }}"
+      Telemetry__Log__Otlp__Endpoint: "{{ .Values.alloy_otlp_endpoint }}"
+      Telemetry__Metrics__Otlp__Endpoint: "{{ .Values.alloy_otlp_endpoint }}"
+      Auth__Authority: "https://auth.{{ .Values.environment_hostname }}"
+      Auth__Audience: "pitstop-data-api"
+      Logging__LogLevel__Default: "Warning"
+  data-api:
+    enabled: true
+    data:
+      {{ if ne .Environment.Name "production" }}
+      Telemetry__ActivitySourceName: "PitStop.Data.{{ title .Values.env_name }}.Activity"
+      Telemetry__MeterName: "PitStop.Data.{{ title .Values.env_name }}.Meter"
+      Telemetry__ServiceName: "PitStop.Data.{{ title .Values.env_name }}"
+      {{ else }}
+      Telemetry__ActivitySourceName: "PitStop.Data.Activity"
+      Telemetry__MeterName: "PitStop.Data.Meter"
+      Telemetry__ServiceName: "PitStop.Data"
+      {{ end }}
+  web:
+    enabled: true
+    data:
+      {{ if ne .Environment.Name "production" }}
+      Telemetry__ActivitySourceName: "PitStop.Web.{{ title .Values.env_name }}.Activity"
+      Telemetry__MeterName: "PitStop.Web.{{ title .Values.env_name }}.Meter"
+      Telemetry__ServiceName: "PitStop.Web.{{ title .Values.env_name }}"
+      {{ else }}
+      Telemetry__ActivitySourceName: "PitStop.Web.Activity"
+      Telemetry__MeterName: "PitStop.Web.Meter"
+      Telemetry__ServiceName: "PitStop.Web"
+      {{ end }}
+
+controllers:
+  data-api:
+    containers:
+      main:
+        image:
+          tag: {{ .Values.imageTags.data_api }}
+        envFrom:
+          - secretRef:
+              name: data-api-secrets
+          - configMapRef:
+              identifier: common
+          - configMapRef:
+              identifier: data-api
+  web:
+    containers:
+      main:
+        image:
+          tag: {{ .Values.imageTags.pitstop_web }}
+        envFrom:
+          - secretRef:
+              name: web-secrets
+          - configMapRef:
+              identifier: common
+          - configMapRef:
+              identifier: web
+
+route:
+  data-api:
+    hostnames:
+      - pitstop.{{ .Values.environment_hostname }}
+  web:
+    hostnames:
+      - pitstop.{{ .Values.environment_hostname }}
+
+env_name: {{ .Values.env_name }}

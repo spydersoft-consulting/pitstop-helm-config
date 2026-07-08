@@ -1,6 +1,6 @@
 apiVersion: v2
 name: data-api
-description: PitStop — Fuel consumption tracking system
+description: PitStop — Postgres + Vault-backed app secrets for data-api (the app itself is published separately as part of the combined pitstop OCI chart)
 
 type: application
 

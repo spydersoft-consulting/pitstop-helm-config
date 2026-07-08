@@ -5,42 +5,9 @@ defaultPodOptions:
 controllers:
   main:
     enabled: false
-  data-api:
-    enabled: true
-    type: deployment
-    replicas: 1
-    revisionHistoryLimit: 1
-    containers:
-      main:
-        image:
-          repository: ghcr.io/spydersoft-consulting/pitstop-data-api
-          pullPolicy: IfNotPresent
-          tag: latest
-        probes:
-          liveness:
-            enabled: true
-            custom: true
-            spec:
-              httpGet:
-                path: /livez
-                port: 8080
-              initialDelaySeconds: 0
-              periodSeconds: 10
-              timeoutSeconds: 1
-              failureThreshold: 3
-          readiness:
-            enabled: true
-            custom: true
-            spec:
-              httpGet:
-                path: /readyz
-                port: 8080
-              initialDelaySeconds: 0
-              periodSeconds: 10
-              timeoutSeconds: 1
-              failureThreshold: 3
   postgres:
     enabled: true
+    forceRename: "{{ .Release.Name }}-postgres"
     type: deployment
     replicas: 1
     revisionHistoryLimit: 1
@@ -64,26 +31,14 @@ controllers:
             value: postgres-service
           - name: POSTGRES_DB
             value: pitstop
-        
 
 service:
   main:
     enabled: false
-  data-api:
-    enabled: true
-    controller: data-api
-    nameOverride: data-api
-    primary: true
-    type: ClusterIP
-    ports:
-      http:
-        enabled: true
-        primary: true
-        port: 80
-        targetPort: 8080
   postgres:
     enabled: true
     controller: postgres
+    forceRename: "{{ .Release.Name }}-postgres"
     primary: false
     type: ClusterIP
     ports:
@@ -132,23 +87,5 @@ persistence:
 route:
   main:
     enabled: false
-  data-api:
-    enabled: false
-    kind: HTTPRoute
-    parentRefs:
-      - name: main
-        namespace: envoy-gateway-system
-        group: gateway.networking.k8s.io
-        kind: Gateway
-    hostnames:
-      - pitstop-api.mattgerega.net
-    rules:
-      - matches:
-          - path:
-              type: PathPrefix
-              value: /
-        backendRefs:
-          - identifier: data-api
-            port: 80
 
 env_name: dev

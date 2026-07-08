@@ -13,13 +13,17 @@ resources:
       endpoint: spydersoft-gh
       name: spydersoft-consulting/azure-devops-templates
 
+# A commit that only touches environments/test/** never reaches this
+# pipeline at all -- it structurally cannot trigger a stage/production
+# promotion. See pipeline-test.yml for the test-only counterpart.
 trigger:
   batch: true
   branches:
     include:
     - main
-    - feature/*
   paths:
+    include:
+    - environments/stage/*
     exclude:
     - README.md
     - scripts/*
@@ -27,7 +31,4 @@ trigger:
 pr: none
 
 extends:
-  ${{ if contains(variables['Build.SourceBranch'], 'main') }}:
-    template: release.yml
-  ${{ if not(contains(variables['Build.SourceBranch'], 'main')) }}:
-    template: feature.yml
+  template: release.yml
