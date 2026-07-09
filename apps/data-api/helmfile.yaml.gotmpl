@@ -1,50 +1,18 @@
 releases:
-  # OLD Postgres backing store, being renamed to "pitstop-data" below (release
-  # name and underlying object names -- a real data migration, not just a
-  # config decouple, since the PVC has no forceRename and collapses to the
-  # bare release name). Kept installed alongside the new release during the
-  # migration window: this is ArgoCD/GitOps with prune-on-sync, so removing
-  # this block outright would let the next sync prune the old
-  # Deployment/Service/PVC before any data had been copied over.
-  #
-  # cutOver stays false until every environment's data copy is verified and
-  # ready to flip -- flipping true stops this chart from rendering its own
-  # copies of postgres-secrets-es/data-api-es/web-es, which use literal,
-  # non-release-derived names and would otherwise collide with pitstop-data's
-  # copies (whichever synced most recently would win the live object).
-  # See D:\spydersoft\plans\gitopsv2\helm-release-rename-runbook.md.
-  - name: data-api
-    chart: ./charts/{{`{{ .Release.Name }}`}}
-    namespace: pitstop-{{`{{ .Environment.Name }}`}}
-    missingFileHandler: Warn
-    set:
-    - name: cutOver
-      value: true
-    values:
-    - config/values.yaml.gotmpl
-    - config/{{`{{ .Environment.Name }}`}}.yaml
-
-  # NEW Postgres backing store. Once cut over and the OLD "data-api" release
-  # above is removed, this becomes the sole backing-infra release.
-  #
-  # postgresReplicas stays 0 until this environment's PVC has been populated
-  # with the copied data: with 0 replicas the chart still creates the
-  # (standalone, not pod-scheduling-dependent) PVC object, but no Postgres
-  # pod ever starts -- avoiding a fresh initdb auto-init on the empty PVC
-  # that we'd otherwise have to detect and wipe before copying the real
-  # data over.
-  #
-  # renderSecrets stays false until cutover -- see the OLD release's
-  # cutOver comment above, same collision, opposite side.
+  # Postgres backing store. Renamed from "data-api" to "pitstop-data"
+  # (release name and underlying object names -- via a real data migration,
+  # not just a config decouple) -- see the migration runbook
+  # (D:\spydersoft\plans\gitopsv2\helm-release-rename-runbook.md). The old
+  # "data-api" release (and its charts/data-api chart) has been fully
+  # decommissioned in all three environments -- test/stage/production are
+  # all cut over and verified. renderSecrets/cutOver-style gating is no
+  # longer needed now that there's no old release left to collide with;
+  # this chart's ExternalSecret templates and Postgres replica count are
+  # unconditional again.
   - name: pitstop-data
     chart: ./charts/{{`{{ .Release.Name }}`}}
     namespace: pitstop-{{`{{ .Environment.Name }}`}}
     missingFileHandler: Warn
-    set:
-    - name: controllers.postgres.replicas
-      value: 1
-    - name: renderSecrets
-      value: true
     values:
     - config/values.yaml.gotmpl
     - config/{{`{{ .Environment.Name }}`}}.yaml
