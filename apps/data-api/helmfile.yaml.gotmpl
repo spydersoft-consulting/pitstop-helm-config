@@ -19,7 +19,7 @@ releases:
     missingFileHandler: Warn
     set:
     - name: cutOver
-      value: false
+      value: true
     values:
     - config/values.yaml.gotmpl
     - config/{{`{{ .Environment.Name }}`}}.yaml
@@ -42,9 +42,9 @@ releases:
     missingFileHandler: Warn
     set:
     - name: controllers.postgres.replicas
-      value: 0
+      value: 1
     - name: renderSecrets
-      value: false
+      value: true
     values:
     - config/values.yaml.gotmpl
     - config/{{`{{ .Environment.Name }}`}}.yaml
