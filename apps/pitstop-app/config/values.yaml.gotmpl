@@ -10,6 +10,9 @@ configMaps:
   data-api:
     enabled: true
     data:
+      FileStore__BaseUrl: "https://filestore.{{ .Values.environment_hostname }}"
+      FileStore__TokenEndpoint: "https://auth.{{ .Values.environment_hostname }}/connect/token"
+      FileStore__Scope: "filestore:read filestore:write"
       {{ if ne .Environment.Name "production" }}
       Telemetry__ActivitySourceName: "PitStop.Data.{{ title .Values.env_name }}.Activity"
       Telemetry__MeterName: "PitStop.Data.{{ title .Values.env_name }}.Meter"
