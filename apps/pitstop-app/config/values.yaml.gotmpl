@@ -25,6 +25,7 @@ configMaps:
   web:
     enabled: true
     data:
+      AddressLookup__Provider: "google"
       {{ if ne .Environment.Name "production" }}
       Telemetry__ActivitySourceName: "PitStop.Web.{{ title .Values.env_name }}.Activity"
       Telemetry__MeterName: "PitStop.Web.{{ title .Values.env_name }}.Meter"
