@@ -30,8 +30,8 @@ configMaps:
     enabled: true
     data:
       AddressLookup__Provider: "google"
-      OidcProxySettings__ReverseProxy__Clusters__notificationApi__Destinations__destination1__Address: "http://notification-api.platform-{{ .Values.env_name }}"
-      OidcProxySettings__ReverseProxy__Clusters__notificationHub__Destinations__destination1__Address: "http://notification-hub.platform-{{ .Values.env_name }}"
+      OidcProxySettings__ReverseProxy__Clusters__notificationApi__Destinations__destination1__Address: "http://notification-app-notification-api.platform-{{ .Values.env_name }}"
+      OidcProxySettings__ReverseProxy__Clusters__notificationHub__Destinations__destination1__Address: "http://notification-app-notification-hub.platform-{{ .Values.env_name }}"
       {{ if ne .Environment.Name "production" }}
       Telemetry__ActivitySourceName: "PitStop.Web.{{ title .Values.env_name }}.Activity"
       Telemetry__MeterName: "PitStop.Web.{{ title .Values.env_name }}.Meter"
