@@ -89,3 +89,8 @@ route:
     enabled: false
 
 env_name: dev
+
+# Which shared Redis instance's Vault entry to use (secrets-k8/redis/<environment>):
+# "nonproduction" or "production". Set per environment in config/values.yaml.gotmpl.
+redis:
+  environment: ""
