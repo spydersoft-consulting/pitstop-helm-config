@@ -1,4 +1,4 @@
 imageTags:
-  chart_version: 2.2.1-PullRequest49.32
-  data_api: 2.2.1-PullRequest49.32
-  pitstop_web: 2.2.1-PullRequest49.32
+  chart_version: 2.2.1-beta.30
+  data_api: 2.2.1-beta.30
+  pitstop_web: 2.2.1-beta.30
