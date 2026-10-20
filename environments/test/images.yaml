@@ -1,4 +1,4 @@
 imageTags:
-  chart_version: 2.2.1-beta.31
-  data_api: 2.2.1-beta.31
-  pitstop_web: 2.2.1-beta.31
+  chart_version: 3.0.0
+  data_api: 3.0.0
+  pitstop_web: 3.0.0
